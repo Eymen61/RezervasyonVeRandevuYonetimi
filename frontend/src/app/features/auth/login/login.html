@@ -1,0 +1,52 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Hoş Geldiniz</mat-card-title>
+      <mat-card-subtitle>Rezervasyon ve Randevu Platformu</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <!-- E-Posta -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-Posta Adresi</mat-label>
+          <input matInput formControlName="email" placeholder="ornek@email.com">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+            E-posta gereklidir
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+            Geçerli bir e-posta giriniz
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Şifre -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Şifre</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            Şifre gereklidir
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+            Şifre en az 6 karakter olmalı
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" class="full-width submit-btn" type="submit"
+          [disabled]="loginForm.invalid || isLoading">
+          <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+          <span *ngIf="!isLoading">GİRİŞ YAP</span>
+        </button>
+
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer class="footer-link">
+      <p>Hesabın yok mu? <a routerLink="/register">Kayıt Ol</a></p>
+    </mat-card-footer>
+  </mat-card>
+</div>

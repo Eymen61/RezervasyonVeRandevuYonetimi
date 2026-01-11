@@ -1,0 +1,86 @@
+<div class="details-container">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Hizmet Detayları</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && provider" class="content">
+    <!-- Sağlayıcı Bilgileri -->
+    <mat-card class="provider-info">
+      <div class="info-header">
+        <div class="avatar">
+          <mat-icon>store</mat-icon>
+        </div>
+        <div class="info-details">
+          <h2>{{ provider.businessName }}</h2>
+          <p class="owner">{{ provider.firstName }} {{ provider.lastName }}</p>
+          <div class="contact-info">
+            <div class="contact-item" *ngIf="provider.email">
+              <mat-icon>email</mat-icon>
+              <span>{{ provider.email }}</span>
+            </div>
+            <div class="contact-item" *ngIf="provider.phoneNumber">
+              <mat-icon>phone</mat-icon>
+              <span>{{ provider.phoneNumber }}</span>
+            </div>
+            <div class="contact-item" *ngIf="provider.address">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ provider.address }}</span>
+            </div>
+          </div>
+          <p class="description" *ngIf="provider.description">{{ provider.description }}</p>
+        </div>
+      </div>
+    </mat-card>
+
+    <mat-divider></mat-divider>
+
+    <!-- Hizmetler Listesi -->
+    <div class="services-section">
+      <h3>Sunulan Hizmetler</h3>
+
+      <div *ngIf="!provider.services || provider.services.length === 0" class="empty-state">
+        <mat-icon>medical_services</mat-icon>
+        <p>Henüz hizmet bulunmuyor</p>
+      </div>
+
+      <div class="services-grid" *ngIf="provider.services && provider.services.length > 0">
+        <mat-card class="service-card" *ngFor="let service of provider.services">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>medical_services</mat-icon>
+            <mat-card-title>{{ service.name }}</mat-card-title>
+            <mat-card-subtitle *ngIf="service.category">{{ service.category }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p class="service-description" *ngIf="service.description">{{ service.description }}</p>
+            
+            <div class="service-info">
+              <div class="info-item">
+                <mat-icon>schedule</mat-icon>
+                <span>{{ service.durationMinutes }} dakika</span>
+              </div>
+              <div class="info-item price">
+                <mat-icon>attach_money</mat-icon>
+                <span>{{ service.price }} TL</span>
+              </div>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="bookService(service.id)">
+              <mat-icon>event</mat-icon>
+              Randevu Al
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

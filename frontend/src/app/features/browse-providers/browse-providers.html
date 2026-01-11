@@ -1,0 +1,74 @@
+<div class="browse-container">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-content">
+      <h1>Hizmet Sağlayıcıları</h1>
+      <p>Size en uygun hizmeti bulun</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>İşletme Ara</mat-label>
+      <input matInput [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" placeholder="İşletme adı...">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Kategori</mat-label>
+      <mat-select [(ngModel)]="selectedCategory" (selectionChange)="onCategoryChange()">
+        <mat-option value="">Tümü</mat-option>
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{cat}}</mat-option>
+      </mat-select>
+      <mat-icon matPrefix>category</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && filteredProviders.length === 0" class="empty-state">
+    <mat-icon>store_mall_directory</mat-icon>
+    <h2>Hizmet sağlayıcı bulunamadı</h2>
+    <p>Arama kriterlerinizi değiştirip tekrar deneyin</p>
+  </div>
+
+  <div class="providers-grid" *ngIf="!isLoading && filteredProviders.length > 0">
+    <mat-card class="provider-card" *ngFor="let provider of filteredProviders">
+      <div class="card-header">
+        <div class="avatar">
+          <mat-icon>store</mat-icon>
+        </div>
+        <div class="header-info">
+          <h3>{{ provider.businessName }}</h3>
+          <p class="owner-name">{{ provider.firstName }} {{ provider.lastName }}</p>
+        </div>
+      </div>
+
+      <mat-card-content>
+        <div class="info-row" *ngIf="provider.email">
+          <mat-icon>email</mat-icon>
+          <span>{{ provider.email }}</span>
+        </div>
+        <div class="info-row" *ngIf="provider.phoneNumber">
+          <mat-icon>phone</mat-icon>
+          <span>{{ provider.phoneNumber }}</span>
+        </div>
+        <div class="info-row">
+          <mat-icon>medical_services</mat-icon>
+          <span>{{ provider.serviceCount }} Hizmet</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="bookAppointment(provider.id)">
+          <mat-icon>event</mat-icon>
+          Randevu Al
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

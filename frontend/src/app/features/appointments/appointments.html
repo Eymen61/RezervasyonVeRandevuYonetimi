@@ -1,0 +1,73 @@
+<div class="appointments-container">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Randevularım</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading && appointments.length === 0" class="empty-state">
+    <mat-icon>event_busy</mat-icon>
+    <h2>Henüz randevunuz yok</h2>
+    <p>Yeni bir randevu almak için aşağıdaki butona tıklayın</p>
+    <button mat-raised-button color="primary" routerLink="/appointment-new">
+      <mat-icon>add</mat-icon>
+      Yeni Randevu Al
+    </button>
+  </div>
+
+  <div class="appointment-list" *ngIf="!isLoading && appointments.length > 0">
+    <mat-card class="app-card" 
+              [class.status-pending]="item.status === 'Pending'"
+              [class.status-confirmed]="item.status === 'Confirmed'"
+              [class.status-completed]="item.status === 'Completed'"
+              [class.status-cancelled]="item.status === 'Cancelled'"
+              *ngFor="let item of appointments">
+      <mat-card-header>
+        <div class="card-header-content">
+          <div class="left-section">
+            <mat-card-title>{{ item.serviceName }}</mat-card-title>
+            <mat-card-subtitle>{{ item.providerName }}</mat-card-subtitle>
+          </div>
+          <mat-chip>
+            {{ getStatusText(item.status) }}
+          </mat-chip>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="appointment-details">
+          <div class="detail-item">
+            <mat-icon>calendar_today</mat-icon>
+            <span>{{ item.startTime | date:'dd.MM.yyyy' }}</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ item.startTime | date:'HH:mm' }} - {{ item.endTime | date:'HH:mm' }}</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon>attach_money</mat-icon>
+            <span>{{ item.price }} TL</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon>person</mat-icon>
+            <span>{{ item.customerName }} - {{ item.customerPhone }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button 
+          mat-button 
+          color="warn" 
+          (click)="cancelAppointment(item.id)"
+          *ngIf="item.status === 'Pending' || item.status === 'Confirmed'">
+          <mat-icon>cancel</mat-icon>
+          İptal Et
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="booking-dialog">
+  <div class="dialog-header">
+    <mat-icon class="header-icon">event_available</mat-icon>
+    <h2>Hızlı Randevu Oluştur</h2>
+  </div>
+
+  <div class="dialog-content">
+    <div class="service-info">
+      <div class="info-row">
+        <mat-icon>store</mat-icon>
+        <span class="provider-name">{{ data.providerName }}</span>
+      </div>
+      <div class="info-row">
+        <mat-icon>medical_services</mat-icon>
+        <span class="service-name">{{ data.service.name }}</span>
+      </div>
+      <div class="info-row">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ data.service.durationMinutes }} dakika</span>
+      </div>
+      <div class="info-row">
+        <mat-icon>attach_money</mat-icon>
+        <span class="price">{{ data.service.price }} TL</span>
+      </div>
+    </div>
+
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <!-- Tarih Seçimi -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tarih Seçin</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date" [min]="minDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-icon matPrefix>calendar_today</mat-icon>
+        <mat-error *ngIf="bookingForm.get('date')?.hasError('required')">
+          Tarih seçimi zorunludur
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Saat Seçimi -->
+      <div class="time-section">
+        <label class="section-label">
+          <mat-icon>access_time</mat-icon>
+          Saat Seçin
+        </label>
+
+        <div *ngIf="isLoadingSlots" class="loading-slots">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Müsait saatler yükleniyor...</p>
+        </div>
+
+        <div *ngIf="!isLoadingSlots && availableHours.length === 0 && bookingForm.get('date')?.value" class="no-slots">
+          <mat-icon>event_busy</mat-icon>
+          <p>Bu tarih için müsait saat bulunmuyor</p>
+        </div>
+
+        <mat-radio-group formControlName="time" class="time-grid" *ngIf="!isLoadingSlots && availableHours.length > 0">
+          <mat-radio-button *ngFor="let hour of availableHours" [value]="hour" class="time-option">
+            {{ hour }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-error *ngIf="bookingForm.get('time')?.hasError('required') && bookingForm.get('time')?.touched" class="error-message">
+          Saat seçimi zorunludur
+        </mat-error>
+      </div>
+    </form>
+  </div>
+
+  <div class="dialog-actions">
+    <button mat-button (click)="onCancel()" [disabled]="isSubmitting">
+      <mat-icon>close</mat-icon>
+      İptal
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="bookingForm.invalid || isSubmitting">
+      <mat-spinner diameter="20" *ngIf="isSubmitting"></mat-spinner>
+      <mat-icon *ngIf="!isSubmitting">check</mat-icon>
+      {{ isSubmitting ? 'Oluşturuluyor...' : 'Randevu Oluştur' }}
+    </button>
+  </div>
+</div>

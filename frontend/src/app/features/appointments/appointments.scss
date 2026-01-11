@@ -1,0 +1,251 @@
+.appointments-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    background: white;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    button {
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    mat-icon {
+      font-size: 100px;
+      width: 100px;
+      height: 100px;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 20px 0 10px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    p {
+      margin-bottom: 40px;
+      font-size: 16px;
+      color: #666;
+    }
+
+    button {
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 500;
+
+      mat-icon {
+        font-size: 22px;
+        width: 22px;
+        height: 22px;
+        margin-right: 8px;
+      }
+    }
+  }
+
+  .appointment-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+
+    .app-card {
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      border-left: 4px solid transparent;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      &.status-pending {
+        border-left-color: #ff9800;
+      }
+
+      &.status-confirmed {
+        border-left-color: #2196f3;
+      }
+
+      &.status-completed {
+        border-left-color: #4caf50;
+      }
+
+      &.status-cancelled {
+        border-left-color: #f44336;
+      }
+
+      mat-card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+
+        .card-header-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          width: 100%;
+
+          .left-section {
+            flex: 1;
+
+            mat-card-title {
+              color: white !important;
+              font-size: 20px;
+              font-weight: 600;
+              margin-bottom: 8px;
+            }
+
+            mat-card-subtitle {
+              color: rgba(255, 255, 255, 0.9) !important;
+              font-size: 14px;
+            }
+          }
+
+          mat-chip {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+          }
+        }
+      }
+
+      mat-card-content {
+        padding: 24px;
+        background: white;
+
+        .appointment-details {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          margin-bottom: 0;
+
+          .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+
+            &:hover {
+              background: #e9ecef;
+            }
+
+            mat-icon {
+              font-size: 22px;
+              width: 22px;
+              height: 22px;
+              color: #667eea;
+            }
+
+            span {
+              font-size: 14px;
+              color: #333;
+              font-weight: 500;
+            }
+          }
+
+          .detail-item:nth-child(3),
+          .detail-item:nth-child(4) {
+            grid-column: span 2;
+          }
+        }
+      }
+
+      mat-card-actions {
+        display: flex;
+        justify-content: flex-end;
+        padding: 16px 24px;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+
+        button {
+          font-weight: 500;
+
+          mat-icon {
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+            margin-right: 6px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .appointments-container {
+    padding: 16px;
+
+    .header {
+      padding: 16px;
+      margin-bottom: 24px;
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+
+    .appointment-list {
+      grid-template-columns: 1fr;
+
+      .app-card {
+        mat-card-content {
+          .appointment-details {
+            grid-template-columns: 1fr;
+
+            .detail-item:nth-child(3),
+            .detail-item:nth-child(4) {
+              grid-column: span 1;
+            }
+          }
+        }
+      }
+    }
+  }
+}
